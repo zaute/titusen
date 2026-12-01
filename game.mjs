@@ -43,7 +43,15 @@ export function playTurn(strategy, entered, roll = randomRoll) {
     remaining -= result.used;
     if (remaining === 0) remaining = 6;
 
-    if ((entered || total >= 1000) && total >= strategy[remaining]) return total;
+    const choice = strategy[remaining];
+    if (choice !== 'stop' && choice !== 'roll' &&
+        !(Number.isFinite(choice) && choice >= 0)) {
+      throw new Error(`Ugyldig strategi for ${remaining} terninger.`);
+    }
+    if ((entered || total >= 1000) &&
+        (choice === 'stop' || (typeof choice === 'number' && total >= choice))) {
+      return total;
+    }
   }
 }
 

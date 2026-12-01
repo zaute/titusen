@@ -38,6 +38,25 @@ test('rolling all scoring dice restores six dice before applying the threshold',
   assert.equal(playTurn(strategy, true, rolls([1, 2, 3, 4, 5, 6], [1, 1, 1, 2, 3, 4])), 2500);
 });
 
+test('always stop banks points with one or two dice remaining', () => {
+  const strategy = [0, 'stop', 'stop', 0, 0, 0, 0];
+  assert.equal(playTurn(strategy, true, rolls([1, 1, 1, 1, 1, 2])), 4000);
+  assert.equal(playTurn(strategy, true, rolls([1, 1, 1, 1, 2, 3])), 2000);
+});
+
+test('always roll continues with five or six dice, even above a normal threshold', () => {
+  const strategy = [0, 'stop', 'stop', 0, 0, 'roll', 'roll'];
+  assert.equal(playTurn(strategy, true, rolls([1, 2, 3, 4, 6, 6], [1, 1, 1, 2, 3])), 1100);
+  assert.equal(playTurn(strategy, true, rolls([1, 2, 3, 4, 5, 6], [1, 1, 1, 1, 2, 3])), 3500);
+});
+
+test('always stop cannot override the 1000-point entry requirement', () => {
+  const strategy = [0, 'stop', 'stop', 'stop', 'stop', 'stop', 'stop'];
+  assert.equal(playTurn(strategy, false, rolls(
+    [1, 1, 5, 5, 2, 3], [1, 1], [1, 1, 1, 2, 3, 4]
+  )), 1500);
+});
+
 test('both players complete the same number of turns before deciding the winner', () => {
   const strategy = [0, 0, 0, 0, 0, 0, 0];
   const result = playGame([strategy, strategy], rolls(

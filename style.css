@@ -26,10 +26,11 @@ h3 { font-size: 1.1rem; margin-bottom: 0; }
 .player-title p { color: #9fb0a4; font-size: .8rem; margin: 2px 0 0; }
 .player-icon { display: grid; place-items: center; border-radius: 10px; height: 42px; width: 42px; background: #b6e79f; color: #182b1a; font-weight: 800; }
 .player-icon.second { background: #e9c793; color: #38281b; }
-.threshold-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-top: 13px; font-size: .9rem; color: #d3ded5; }
-input { font: inherit; color: #eef4ed; background: #101c19; border: 1px solid #41564a; border-radius: 7px; padding: 9px 10px; }
-input:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #b6e79f; outline-offset: 3px; }
-.threshold-row input { width: 110px; text-align: right; }
+.threshold-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(130px, 1fr) 85px; align-items: center; gap: 8px; padding-top: 13px; font-size: .9rem; color: #d3ded5; }
+input, select { font: inherit; color: #eef4ed; background: #101c19; border: 1px solid #41564a; border-radius: 7px; padding: 9px 10px; }
+input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #b6e79f; outline-offset: 3px; }
+.threshold-row input, .threshold-row select { width: 100%; min-width: 0; }
+.threshold-row input { text-align: right; }
 .run-panel { margin-top: 20px; background: #263d30; border: 1px solid #49644e; border-radius: 14px; padding: 28px; display: flex; justify-content: space-between; gap: 25px; align-items: center; }
 .run-panel p:last-child { color: #b9cbbd; margin: 8px 0 0; font-size: .9rem; }
 .controls { display: grid; grid-template-columns: 135px auto; gap: 8px 12px; align-items: end; }
@@ -52,6 +53,10 @@ summary span { float: right; color: #b6e79f; font-size: 1.3rem; }
 .rules ul { color: #b9c9bd; padding-left: 22px; font-size: .9rem; }
 .rules li { padding: 5px 0; }
 footer { color: #84998a; font-size: .8rem; padding: 35px 0 45px; }
+@media (max-width: 900px) {
+  .threshold-row { grid-template-columns: minmax(0, 1fr) 85px; }
+  .threshold-row > span { grid-column: 1 / -1; }
+}
 @media (max-width: 680px) {
   .hero { padding: 54px 0 45px; }
   .players, .result-grid { grid-template-columns: 1fr; }

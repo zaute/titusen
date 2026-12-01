@@ -1,7 +1,9 @@
 # 10 000 – strategisimulator
 
 En statisk nettside som sammenligner stoppstrategier i terningspillet 10 000.
-Velg en poenggrense for hvert antall gjenværende terninger for begge spillere.
+For hvert antall gjenværende terninger kan hver spiller velge å alltid stoppe,
+alltid kaste videre eller stoppe ved en bestemt poenggrense. Før spilleren har
+kommet inn, må spilleren oppnå minst 1000 poeng i turen før det er mulig å stoppe.
 Simuleringen viser hvor ofte hver spiller vinner, og hvor ofte det blir uavgjort.
 
 Spillerne beholder alltid den kombinasjonen som gir flest poeng i kastet;

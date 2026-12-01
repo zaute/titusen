@@ -8,10 +8,19 @@ const defaults = [
 for (let player = 0; player < 2; player++) {
   const container = document.getElementById(`thresholds-${player + 1}`);
   for (let dice = 1; dice <= 6; dice++) {
-    const row = document.createElement('label');
+    const row = document.createElement('div');
     row.className = 'threshold-row';
     const description = document.createElement('span');
     description.textContent = `${dice} ${dice === 1 ? 'terning' : 'terninger'} igjen`;
+    const choice = document.createElement('select');
+    choice.name = `player-${player + 1}-choice-${dice}`;
+    choice.setAttribute('aria-label', `Spiller ${player + 1}, strategi med ${dice} ${dice === 1 ? 'terning' : 'terninger'} igjen`);
+    for (const [value, label] of [['threshold', 'Poenggrense'], ['stop', 'Stopp alltid'], ['roll', 'Kast alltid']]) {
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = label;
+      choice.append(option);
+    }
     const input = document.createElement('input');
     input.type = 'number';
     input.min = '0';
@@ -20,8 +29,12 @@ for (let player = 0; player < 2; player++) {
     input.required = true;
     input.value = defaults[player][dice - 1];
     input.name = `player-${player + 1}-dice-${dice}`;
-    input.setAttribute('aria-label', `Spiller ${player + 1}, ${dice} ${dice === 1 ? 'terning' : 'terninger'} igjen`);
-    row.append(description, input);
+    input.setAttribute('aria-label', `Spiller ${player + 1}, poenggrense med ${dice} ${dice === 1 ? 'terning' : 'terninger'} igjen`);
+    choice.addEventListener('change', () => {
+      input.disabled = choice.value !== 'threshold';
+      input.hidden = input.disabled;
+    });
+    row.append(description, choice, input);
     container.append(row);
   }
 }
@@ -40,8 +53,13 @@ form.addEventListener('submit', async (event) => {
   const games = document.getElementById('games').valueAsNumber;
   const strategies = [1, 2].map((player) => [
     0,
-    ...Array.from({ length: 6 }, (_, index) =>
-      form.elements.namedItem(`player-${player}-dice-${index + 1}`).valueAsNumber),
+    ...Array.from({ length: 6 }, (_, index) => {
+      const dice = index + 1;
+      const choice = form.elements.namedItem(`player-${player}-choice-${dice}`).value;
+      return choice === 'threshold'
+        ? form.elements.namedItem(`player-${player}-dice-${dice}`).valueAsNumber
+        : choice;
+    }),
   ]);
   const totals = { wins: [0, 0], draws: 0 };
   let completed = 0;
