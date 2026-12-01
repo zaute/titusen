@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111d1b">
+  <title>10 000 – strategisimulator</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <p class="eyebrow">TERNSPILL · STRATEGISIMULATOR</p>
+      <h1>Finn din strategi<br>i <span>10 000</span></h1>
+      <p class="intro">Hvor lenge bør du fortsette å kaste? Sett stoppgrenser for to spillere og la simuleringen sammenligne dem.</p>
+    </header>
+
+    <form id="simulation-form">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 / STRATEGIER</p>
+          <h2>Velg når spillerne stopper</h2>
+        </div>
+        <p>Grensen er poengene samlet i turen. Spilleren stopper når grensen for antall gjenværende terninger er nådd.</p>
+      </div>
+
+      <div class="players">
+        <section class="player-card" aria-labelledby="player-one">
+          <div class="player-title"><span class="player-icon">1</span><div><h3 id="player-one">Spiller 1</h3><p>Stoppgrenser</p></div></div>
+          <div class="thresholds" id="thresholds-1"></div>
+        </section>
+        <section class="player-card" aria-labelledby="player-two">
+          <div class="player-title"><span class="player-icon second">2</span><div><h3 id="player-two">Spiller 2</h3><p>Stoppgrenser</p></div></div>
+          <div class="thresholds" id="thresholds-2"></div>
+        </section>
+      </div>
+
+      <section class="run-panel">
+        <div>
+          <p class="eyebrow">02 / SIMULERING</p>
+          <h2>La terningene trille</h2>
+          <p>Flere kamper gir et sikrere estimat, men tar lengre tid.</p>
+        </div>
+        <div class="controls">
+          <label for="games">Antall kamper</label>
+          <input id="games" type="number" min="1" max="100000" step="1" value="10000" required>
+          <button type="submit" id="run">Start simulering <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+    </form>
+
+    <section class="results" aria-labelledby="results-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">03 / RESULTATER</p><h2 id="results-heading">Hvem vinner oftest?</h2></div>
+        <p>Resultatene varierer fra kjøring til kjøring fordi terningkastene er tilfeldige.</p>
+      </div>
+      <p id="status" role="status" aria-live="polite">Velg strategier og start en simulering.</p>
+      <div id="results" class="result-grid" hidden>
+        <div class="result-card"><span>Spiller 1</span><strong id="wins-1"></strong><small id="count-1"></small></div>
+        <div class="result-card"><span>Spiller 2</span><strong id="wins-2"></strong><small id="count-2"></small></div>
+        <div class="result-card"><span>Uavgjort</span><strong id="draws"></strong><small id="draw-count"></small></div>
+      </div>
+    </section>
+
+    <details class="rules">
+      <summary>Regler og forutsetninger <span aria-hidden="true">+</span></summary>
+      <ul>
+        <li>Spillet bruker seks terninger. En ener gir 100 poeng og en femmer 50 poeng.</li>
+        <li>Tre like gir 100 ganger terningverdien, men tre enere gir 1000. Hver ekstra lik terning dobler poengene for settet.</li>
+        <li>Straight (1–6) gir 1500 poeng, og tre ulike par gir 1000 poeng.</li>
+        <li>Spilleren beholder alltid kombinasjonen som gir flest poeng i kastet. Ved lik poengsum beholdes flest mulig terninger.</li>
+        <li>Hvis alle terningene gir poeng, kan spilleren fortsette med seks nye terninger. Et kast uten poeng nullstiller poengene for turen.</li>
+        <li>For å komme inn må spilleren oppnå minst 1000 poeng i én tur. Før dette kan spilleren ikke stoppe under 1000.</li>
+        <li>Når en spiller når 10 000 poeng, fullføres runden slik at begge har hatt like mange turer. Høyest poengsum vinner; lik poengsum er uavgjort.</li>
+      </ul>
+    </details>
+    <footer>10 000 · Strategisimulator</footer>
+  </main>
+</body>
+</html>
