@@ -45,6 +45,8 @@ const status = document.getElementById('status');
 const results = document.getElementById('results');
 const formatNumber = new Intl.NumberFormat('nb-NO');
 const formatPercent = new Intl.NumberFormat('nb-NO', { style: 'percent', maximumFractionDigits: 1 });
+const formatCount = (count, singular, plural) =>
+  `${formatNumber.format(count)} ${count === 1 ? singular : plural}`;
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -68,7 +70,7 @@ form.addEventListener('submit', async (event) => {
 
   try {
     while (completed < games) {
-      status.textContent = `Simulerer ${formatNumber.format(completed)} av ${formatNumber.format(games)} kamper …`;
+      status.textContent = `Simulerer ${formatNumber.format(completed)} av ${formatCount(games, 'kamp', 'kamper')} …`;
       await new Promise((resolve) => setTimeout(resolve, 0));
       const batchSize = Math.min(25, games - completed);
       const batch = simulate(strategies, batchSize);
@@ -80,11 +82,11 @@ form.addEventListener('submit', async (event) => {
 
     for (let player = 0; player < 2; player++) {
       document.getElementById(`wins-${player + 1}`).textContent = formatPercent.format(totals.wins[player] / games);
-      document.getElementById(`count-${player + 1}`).textContent = `${formatNumber.format(totals.wins[player])} seire`;
+      document.getElementById(`count-${player + 1}`).textContent = formatCount(totals.wins[player], 'seier', 'seire');
     }
     document.getElementById('draws').textContent = formatPercent.format(totals.draws / games);
-    document.getElementById('draw-count').textContent = `${formatNumber.format(totals.draws)} kamper`;
-    status.textContent = `${formatNumber.format(games)} kamper simulert.`;
+    document.getElementById('draw-count').textContent = formatCount(totals.draws, 'kamp', 'kamper');
+    status.textContent = `${formatCount(games, 'kamp', 'kamper')} simulert.`;
     results.hidden = false;
   } catch (error) {
     console.error(error);
